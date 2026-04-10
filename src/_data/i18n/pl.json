@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "defaultTitleSuffix": "Magda Janas Nieruchomości",
+    "defaultDescription": "Butikowe biuro nieruchomości z Krakowa. Skuteczna sprzedaż, wynajem i obsługa ofert premium w Polsce oraz za granicą."
+  },
+  "nav": {
+    "home": "Start",
+    "offers": "Oferty",
+    "about": "O mnie",
+    "contact": "Kontakt",
+    "blog": "Blog"
+  },
+  "common": {
+    "ctaPrimary": "Umów konsultację",
+    "ctaSecondary": "Zobacz oferty",
+    "readMore": "Czytaj więcej",
+    "viewOffer": "Zobacz ofertę",
+    "languageLabel": "Język",
+    "all": "Wszystkie",
+    "currency": "Waluta",
+    "price": "Cena",
+    "area": "Powierzchnia",
+    "rooms": "Pokoje",
+    "city": "Miasto",
+    "country": "Kraj",
+    "propertyType": "Typ nieruchomości",
+    "noResults": "Brak ofert spełniających wybrane kryteria.",
+    "contactPrompt": "Skontaktuj się, aby otrzymać pełną prezentację oferty.",
+    "updated": "Aktualizacja"
+  },
+  "home": {
+    "heroEyebrow": "Nieruchomości z uważnym prowadzeniem procesu",
+    "heroTitle": "Sprzedaż i wynajem nieruchomości bez chaosu i przypadkowych decyzji.",
+    "heroLead": "Pracuję kameralnie, dlatego każda oferta ma strategię, dopracowaną prezentację i jasny plan komunikacji z klientem.",
+    "featuredHeading": "Wybrane oferty",
+    "blogHeading": "Z bloga",
+    "metricsClients": "sprzedanych i wynajętych nieruchomości",
+    "metricsTime": "średnio dni do pozyskania zdecydowanego klienta",
+    "metricsMarkets": "rynków prowadzonych równolegle"
+  },
+  "offers": {
+    "heading": "Aktualne oferty",
+    "intro": "Mieszkania, domy i nieruchomości inwestycyjne prowadzone z naciskiem na jakość prezentacji i bezpieczeństwo transakcji.",
+    "filtersHeading": "Filtry",
+    "minPrice": "Cena od",
+    "maxPrice": "Cena do",
+    "minArea": "Powierzchnia od",
+    "maxArea": "Powierzchnia do"
+  },
+  "about": {
+    "faqHeading": "Najczęstsze pytania",
+    "faq": [
+      {
+        "question": "Jak wygląda rozpoczęcie współpracy?",
+        "answer": "Zaczynam od konsultacji, analizy nieruchomości i ustalenia strategii sprzedaży lub najmu."
+      },
+      {
+        "question": "Czy obsługujesz nieruchomości zagraniczne?",
+        "answer": "Tak, prowadzę wybrane oferty poza Polską oraz współpracuję z lokalnymi partnerami."
+      },
+      {
+        "question": "Czy pomagasz przygotować ofertę do sprzedaży?",
+        "answer": "Tak. Koordynuję zdjęcia, opis, materiały marketingowe oraz rekomendacje dotyczące przygotowania nieruchomości."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Porozmawiajmy o Twojej nieruchomości",
+    "lead": "Najwygodniej zacząć od krótkiej rozmowy. Odpowiem, jak realnie wygląda proces, harmonogram i zakres działań."
+  },
+  "footer": {
+    "tagline": "Butikowe doradztwo na rynku nieruchomości.",
+    "copyright": "Wszelkie prawa zastrzeżone."
+  }
+}
+

@@ -1,0 +1,26 @@
+[build]
+  command = "node scripts/translate.js && npx @11ty/eleventy"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Szablony przekierowań. Odkomentuj po podpięciu domeny produkcyjnej.
+# [[redirects]]
+#   from = "https://example.com/*"
+#   to = "https://www.example.com/:splat"
+#   status = 301
+#   force = true
+#
+# [[redirects]]
+#   from = "http://*"
+#   to = "https://:host/:splat"
+#   status = 301
+#   force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+

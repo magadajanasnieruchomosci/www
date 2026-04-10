@@ -1,0 +1,17 @@
+site_name: Magda Janas Nieruchomości
+business_name: Magda Janas Nieruchomości
+site_description: Butikowe doradztwo w sprzedaży i wynajmie nieruchomości w
+  Polsce oraz wybranych lokalizacjach zagranicznych.
+logo: /uploads/logo-magda-janas.svg
+logo_alt: Logo Magda Janas Nieruchomości
+phone: +48 600 700 800
+email: kontakt@magdajanasnieruchomosci.pl
+address:
+  street: ul. 11 listopada 76
+  postal_code: 05-500
+  city: Piaseczno
+  country_code: PL
+social:
+  facebook: https://www.facebook.com/
+  instagram: https://www.instagram.com/
+  linkedin: https://www.linkedin.com/

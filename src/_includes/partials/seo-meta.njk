@@ -1,0 +1,26 @@
+{% set metaTitle = seo_title or title %}
+{% set titleSuffix = locale | t("meta.defaultTitleSuffix") %}
+{% if metaTitle %}
+  {% set pageTitle = metaTitle + " | " + titleSuffix %}
+{% else %}
+  {% set pageTitle = titleSuffix %}
+{% endif %}
+{% set metaDescription = seo_description or excerpt or lead or (locale | t("meta.defaultDescription")) %}
+{% set canonicalUrl = page.url | absoluteUrl %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ metaDescription }}">
+<link rel="canonical" href="{{ canonicalUrl }}">
+{% for altLocale, altUrl in alternates %}
+  <link rel="alternate" hreflang="{{ altLocale }}" href="{{ altUrl | absoluteUrl }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ (alternates.pl or page.url) | absoluteUrl }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{% if locale == 'pl' %}pl_PL{% else %}en_GB{% endif %}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ metaDescription }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:image" content="{{ (image or '/assets/img/placeholder-offer.svg') | absoluteUrl }}">
+<meta name="twitter:card" content="summary_large_image">

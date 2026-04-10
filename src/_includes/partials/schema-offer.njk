@@ -1,0 +1,53 @@
+{% set schemaType = "Apartment" %}
+{% set availability = "https://schema.org/SoldOut" %}
+{% if property_type == "dom" %}
+  {% set schemaType = "SingleFamilyResidence" %}
+{% elseif property_type == "lokal użytkowy" %}
+  {% set schemaType = "LodgingBusiness" %}
+{% endif %}
+{% if status == "na sprzedaż" or status == "na wynajem" %}
+  {% set availability = "https://schema.org/InStock" %}
+{% endif %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": (site.siteUrl + "#agent"),
+      "name": site.business.name,
+      "telephone": site.business.phone,
+      "email": site.business.email,
+      "url": site.siteUrl
+    },
+    {
+      "@type": "Offer",
+      "name": title,
+      "description": excerpt or seo_description,
+      "url": page.url | absoluteUrl,
+      "price": price,
+      "priceCurrency": currency,
+      "availability": availability,
+      "itemOffered": {
+        "@type": schemaType,
+        "name": title,
+        "floorSize": {
+          "@type": "QuantitativeValue",
+          "value": area,
+          "unitCode": "MTK"
+        },
+        "numberOfRooms": rooms or null,
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": city,
+          "addressRegion": district or "",
+          "addressCountry": country
+        }
+      },
+      "seller": {
+        "@id": (site.siteUrl + "#agent")
+      }
+    }
+  ]
+} | dump(2) | safe }}
+</script>

@@ -1,0 +1,74 @@
+---
+layout: layouts/base.njk
+permalink: /oferty/index.html
+locale: pl
+title: Oferty
+currentNavKey: offers
+---
+<section class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">{{ locale | t("nav.offers") }}</p>
+    <h1>{{ locale | t("offers.heading") }}</h1>
+    <p class="lead">{{ locale | t("offers.intro") }}</p>
+  </div>
+</section>
+<section class="offer-listing">
+  <div class="shell listing-layout">
+    <aside class="filters-panel">
+      <h2>{{ locale | t("offers.filtersHeading") }}</h2>
+      <form data-offer-filters>
+        <label>
+          {{ locale | t("common.country") }}
+          <select name="country">
+            <option value="">{{ locale | t("common.all") }}</option>
+            {% for country in listing.filters.countries %}
+              <option value="{{ country }}">{{ country }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          {{ locale | t("common.city") }}
+          <select name="city">
+            <option value="">{{ locale | t("common.all") }}</option>
+            {% for city in listing.filters.cities %}
+              <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          {{ locale | t("common.propertyType") }}
+          <select name="propertyType">
+            <option value="">{{ locale | t("common.all") }}</option>
+            {% for type in listing.filters.propertyTypes %}
+              <option value="{{ type.value }}">{{ type.label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          {{ locale | t("offers.minPrice") }}
+          <input type="number" name="minPrice" min="{{ listing.filters.price.min }}" placeholder="{{ listing.filters.price.min }}">
+        </label>
+        <label>
+          {{ locale | t("offers.maxPrice") }}
+          <input type="number" name="maxPrice" min="{{ listing.filters.price.min }}" placeholder="{{ listing.filters.price.max }}">
+        </label>
+        <label>
+          {{ locale | t("offers.minArea") }}
+          <input type="number" name="minArea" min="{{ listing.filters.area.min }}" placeholder="{{ listing.filters.area.min }}">
+        </label>
+        <label>
+          {{ locale | t("offers.maxArea") }}
+          <input type="number" name="maxArea" min="{{ listing.filters.area.min }}" placeholder="{{ listing.filters.area.max }}">
+        </label>
+      </form>
+    </aside>
+    <div>
+      <p class="listing-empty" data-empty-state hidden>{{ locale | t("common.noResults") }}</p>
+      <div class="offer-grid-cards" data-offer-grid>
+        {% for offer in listing.offers %}
+          {% include "partials/offer-card.njk" %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

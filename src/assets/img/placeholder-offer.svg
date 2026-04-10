@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder nieruchomości</title>
+  <desc id="desc">Neutralna grafika zastępcza dla oferty nieruchomości.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6efe4"/>
+      <stop offset="100%" stop-color="#d9c2a5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <g fill="none" stroke="#8f5d2e" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 520 600 220l440 300"/>
+    <path d="M250 500v180h700V500"/>
+    <path d="M470 680V490h260v190"/>
+    <path d="M320 560h90"/>
+    <path d="M790 560h90"/>
+  </g>
+</svg>
+

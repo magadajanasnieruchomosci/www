@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+---
+<article class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">{{ locale | t("nav.blog") }}</p>
+    <h1>{{ title }}</h1>
+    {% if excerpt %}
+      <p class="lead">{{ excerpt }}</p>
+    {% endif %}
+    {% if date %}
+      <p class="meta">{{ date | formatDate(locale) }}</p>
+    {% endif %}
+  </div>
+</article>
+<section class="page-content">
+  <div class="shell prose">
+    {{ content | safe }}
+  </div>
+</section>
+

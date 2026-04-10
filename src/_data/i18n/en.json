@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "defaultTitleSuffix": "Magda Janas Real Estate",
+    "defaultDescription": "Boutique real-estate advisory based in Krakow. Property sales, rentals and selected international listings."
+  },
+  "nav": {
+    "home": "Home",
+    "offers": "Offers",
+    "about": "About",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "common": {
+    "ctaPrimary": "Book a consultation",
+    "ctaSecondary": "View listings",
+    "readMore": "Read more",
+    "viewOffer": "View offer",
+    "languageLabel": "Language",
+    "all": "All",
+    "currency": "Currency",
+    "price": "Price",
+    "area": "Area",
+    "rooms": "Rooms",
+    "city": "City",
+    "country": "Country",
+    "propertyType": "Property type",
+    "noResults": "No offers match the selected filters.",
+    "contactPrompt": "Get in touch to receive the full presentation.",
+    "updated": "Updated"
+  },
+  "home": {
+    "heroEyebrow": "Real estate with a calm, guided process",
+    "heroTitle": "Sales and rentals handled without guesswork.",
+    "heroLead": "I work with a limited number of listings, so each property gets a clear strategy, strong presentation and careful client handling.",
+    "featuredHeading": "Featured offers",
+    "blogHeading": "From the blog",
+    "metricsClients": "properties sold or rented",
+    "metricsTime": "average days to reach a qualified client",
+    "metricsMarkets": "markets handled in parallel"
+  },
+  "offers": {
+    "heading": "Current offers",
+    "intro": "Apartments, houses and investment properties presented with a strong marketing and transaction process.",
+    "filtersHeading": "Filters",
+    "minPrice": "Min price",
+    "maxPrice": "Max price",
+    "minArea": "Min area",
+    "maxArea": "Max area"
+  },
+  "about": {
+    "faqHeading": "Frequently asked questions",
+    "faq": [
+      {
+        "question": "How does the cooperation start?",
+        "answer": "We begin with a consultation, property review and a practical sales or rental strategy."
+      },
+      {
+        "question": "Do you handle international properties?",
+        "answer": "Yes. I work on selected listings outside Poland and coordinate with local partners."
+      },
+      {
+        "question": "Do you help prepare the listing?",
+        "answer": "Yes. I coordinate visuals, copy, marketing assets and recommendations for presenting the property."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Let's talk about your property",
+    "lead": "The best start is a short call. I will explain the process, timeline and recommended scope of work."
+  },
+  "footer": {
+    "tagline": "Boutique real-estate advisory.",
+    "copyright": "All rights reserved."
+  }
+}
+

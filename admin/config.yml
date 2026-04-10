@@ -1,0 +1,124 @@
+local_backend:
+  url: https://cms.magdajanasnieruchomosci.awso.one/api/v1
+  allowed_hosts:
+    - localhost
+    - 127.0.0.1
+    - 192.168.200.121
+    - magdajanasnieruchomosci.awso.one
+    - www.magdajanasnieruchomosci.awso.one
+    - cms.magdajanasnieruchomosci.awso.one
+
+locale: "pl"
+
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: settings
+    label: "Ustawienia strony"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - label: "Dane marki i kontaktu"
+        name: "site"
+        file: "content/pl/settings/site.yml"
+        fields:
+          - { label: "Nazwa strony", name: site_name, widget: string }
+          - { label: "Nazwa firmy", name: business_name, widget: string }
+          - { label: "Opis strony", name: site_description, widget: text }
+          - { label: "Logo", name: logo, widget: image, hint: "Klientka może tutaj podmienić logo bez udziału developera." }
+          - { label: "Opis alternatywny logo", name: logo_alt, widget: string, required: false }
+          - { label: "Telefon", name: phone, widget: string }
+          - { label: "E-mail", name: email, widget: string }
+          - label: "Adres"
+            name: address
+            widget: object
+            fields:
+              - { label: "Ulica", name: street, widget: string }
+              - { label: "Kod pocztowy", name: postal_code, widget: string }
+              - { label: "Miasto", name: city, widget: string }
+              - { label: "Kod kraju", name: country_code, widget: string, default: "PL" }
+          - label: "Linki społecznościowe"
+            name: social
+            widget: object
+            required: false
+            fields:
+              - { label: "Facebook", name: facebook, widget: string, required: false }
+              - { label: "Instagram", name: instagram, widget: string, required: false }
+              - { label: "LinkedIn", name: linkedin, widget: string, required: false }
+
+  - name: offers
+    label: "Oferty nieruchomości"
+    label_singular: "Oferta"
+    folder: "content/pl/offers"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Tytuł oferty", name: title, widget: string }
+      - { label: "Adres URL (slug)", name: slug, widget: string }
+      - { label: "Data publikacji", name: date, widget: datetime }
+      - { label: "Status", name: status, widget: select, options: ["na sprzedaż", "na wynajem", "sprzedane", "wynajęte"], default: "na sprzedaż" }
+      - { label: "Typ nieruchomości", name: property_type, widget: select, options: ["mieszkanie", "dom", "lokal użytkowy", "działka", "inne"] }
+      - { label: "Kraj", name: country, widget: string, default: "Polska", hint: "Wpisz kraj dla ofert zagranicznych, np. Hiszpania, Niemcy" }
+      - { label: "Miasto", name: city, widget: string }
+      - { label: "Dzielnica / lokalizacja", name: district, widget: string, required: false }
+      - { label: "Cena", name: price, widget: number, value_type: float }
+      - { label: "Waluta", name: currency, widget: select, options: ["PLN", "EUR", "USD", "GBP", "CHF"], default: "PLN" }
+      - { label: "Powierzchnia (m²)", name: area, widget: number }
+      - { label: "Liczba pokoi", name: rooms, widget: number, required: false }
+      - { label: "Piętro / kondygnacja", name: floor, widget: string, required: false }
+      - { label: "Rok budowy", name: year_built, widget: number, required: false }
+      - { label: "Krótki opis (teaser)", name: excerpt, widget: text }
+      - { label: "Pełny opis", name: body, widget: markdown }
+      - label: "Galeria zdjęć"
+        name: gallery
+        widget: list
+        fields:
+          - { label: "Zdjęcie", name: image, widget: image }
+          - { label: "Opis zdjęcia", name: alt, widget: string, required: false }
+          - { label: "Podpis", name: caption, widget: string, required: false }
+      - label: "Filmy / spacery wideo"
+        name: videos
+        widget: list
+        required: false
+        fields:
+          - { label: "Tytuł filmu", name: title, widget: string, required: false }
+          - { label: "URL filmu", name: url, widget: string, hint: "YouTube, Vimeo albo bezpośredni plik .mp4" }
+      - { label: "Szerokość geograficzna (lat)", name: lat, widget: number, required: false }
+      - { label: "Długość geograficzna (lon)", name: lon, widget: number, required: false }
+      - { label: "SEO: Tytuł strony", name: seo_title, widget: string, required: false }
+      - { label: "SEO: Opis meta", name: seo_description, widget: string, required: false }
+      - { label: "Tłumaczenie automatyczne", name: translation_auto, widget: boolean, default: true, hint: "Jeśli wyłączysz, DeepL nie nadpisze ręcznych edycji tłumaczenia" }
+
+  - name: pages
+    label: "Strony"
+    folder: "content/pl/pages"
+    create: true
+    fields:
+      - { label: "Tytuł", name: title, widget: string }
+      - { label: "Zajawka", name: excerpt, widget: text, required: false }
+      - { label: "Treść", name: body, widget: markdown }
+      - { label: "SEO: Tytuł", name: seo_title, widget: string, required: false }
+      - { label: "SEO: Opis", name: seo_description, widget: string, required: false }
+      - { label: "Tłumaczenie automatyczne", name: translation_auto, widget: boolean, default: true }
+
+  - name: blog
+    label: "Blog"
+    folder: "content/pl/blog"
+    create: true
+    fields:
+      - { label: "Tytuł", name: title, widget: string }
+      - { label: "Adres URL (slug)", name: slug, widget: string }
+      - { label: "Data", name: date, widget: datetime }
+      - { label: "Tagi", name: tags, widget: list }
+      - { label: "Zajawka", name: excerpt, widget: text }
+      - { label: "Treść", name: body, widget: markdown }
+      - { label: "Zdjęcie tytułowe", name: cover, widget: image, required: false }
+      - { label: "SEO: Tytuł", name: seo_title, widget: string, required: false }
+      - { label: "SEO: Opis", name: seo_description, widget: string, required: false }
+      - { label: "Tłumaczenie automatyczne", name: translation_auto, widget: boolean, default: true }

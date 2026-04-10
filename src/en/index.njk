@@ -1,0 +1,73 @@
+---
+layout: layouts/base.njk
+permalink: /en/index.html
+---
+<section class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">{{ locale | t("home.heroEyebrow") }}</p>
+      <h1>{{ locale | t("home.heroTitle") }}</h1>
+      <p class="lead">{{ locale | t("home.heroLead") }}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/en/contact/">{{ locale | t("common.ctaPrimary") }}</a>
+        <a class="button button-secondary" href="/en/offers/">{{ locale | t("common.ctaSecondary") }}</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div>
+        <strong>48+</strong>
+        <span>{{ locale | t("home.metricsClients") }}</span>
+      </div>
+      <div>
+        <strong>21</strong>
+        <span>{{ locale | t("home.metricsTime") }}</span>
+      </div>
+      <div>
+        <strong>3</strong>
+        <span>{{ locale | t("home.metricsMarkets") }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-content">
+  <div class="shell prose">
+    {{ pageData.body | safe }}
+  </div>
+</section>
+
+<section class="featured-section">
+  <div class="shell">
+    <div class="section-heading">
+      <h2>{{ locale | t("home.featuredHeading") }}</h2>
+      <a href="/en/offers/">{{ locale | t("common.viewOffer") }}</a>
+    </div>
+    <div class="offer-grid-cards">
+      {% for offer in featuredOffers %}
+        {% include "partials/offer-card.njk" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if recentBlog.length %}
+  <section class="blog-strip">
+    <div class="shell">
+      <div class="section-heading">
+        <h2>{{ locale | t("home.blogHeading") }}</h2>
+      </div>
+      <div class="blog-grid">
+        {% for post in recentBlog %}
+          <article class="blog-card">
+            <a href="{{ post.url }}">
+              <h3>{{ post.title }}</h3>
+              <p>{{ post.excerpt }}</p>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% include "partials/schema-agent.njk" %}

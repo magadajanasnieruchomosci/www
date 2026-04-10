@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+---
+<section class="page-hero">
+  <div class="shell">
+    <p class="eyebrow">{{ locale | t("nav." + currentNavKey) }}</p>
+    <h1>{{ title }}</h1>
+    {% if lead %}
+      <p class="lead">{{ lead }}</p>
+    {% endif %}
+  </div>
+</section>
+<section class="page-content">
+  <div class="shell prose">
+    {{ content | safe }}
+  </div>
+</section>
+{% if faq and faq.length %}
+  <section class="faq">
+    <div class="shell">
+      <h2>{{ locale | t("about.faqHeading") }}</h2>
+      <div class="faq-grid">
+        {% for item in faq %}
+          <details>
+            <summary>{{ item.question }}</summary>
+            <p>{{ item.answer }}</p>
+          </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+

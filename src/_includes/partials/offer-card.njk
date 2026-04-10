@@ -1,0 +1,24 @@
+<article class="offer-card" data-offer-card data-country="{{ offer.country }}" data-city="{{ offer.city }}" data-property-type="{{ offer.property_type }}" data-price="{{ offer.price }}" data-area="{{ offer.area }}">
+  <a href="{{ offer.url }}">
+    <img src="{{ offer.image }}" alt="{{ offer.title }}" width="640" height="480">
+    <div class="offer-card-body">
+      <p class="offer-meta">
+        {{ offer.propertyTypeLabel }}
+        {% if offer.country and offer.country != "Polska" and offer.country != "Poland" %}
+          · {{ offer.country | flagEmoji }} {{ offer.country }}
+        {% endif %}
+      </p>
+      <h2>{{ offer.title }}</h2>
+      <p class="offer-price">{{ offer | formatPrice(locale) }}</p>
+      <ul class="offer-facts">
+        <li>{{ offer.area | formatArea(locale) }}</li>
+        {% if offer.rooms %}<li>{{ offer.rooms }} {% if locale == "pl" %}pok.{% else %}rooms{% endif %}</li>{% endif %}
+        <li>{{ offer.city }}</li>
+      </ul>
+      {% if offer.excerpt %}
+        <p>{{ offer.excerpt }}</p>
+      {% endif %}
+      <span class="text-link">{{ locale | t("common.viewOffer") }}</span>
+    </div>
+  </a>
+</article>

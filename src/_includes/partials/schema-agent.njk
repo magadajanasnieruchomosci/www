@@ -1,0 +1,19 @@
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "name": site.business.name,
+  "telephone": site.business.phone,
+  "email": site.business.email,
+  "url": site.siteUrl,
+  "sameAs": site.business.sameAs,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": site.business.address.streetAddress,
+    "postalCode": site.business.address.postalCode,
+    "addressLocality": site.business.address.addressLocality,
+    "addressCountry": site.business.address.addressCountry
+  }
+} | dump(2) | safe }}
+</script>
+

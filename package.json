@@ -1,0 +1,21 @@
+{
+  "name": "magdajanasnieruchomosci-www",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Generator statycznej strony biura nieruchomości oparty o Eleventy, Decap CMS i DeepL.",
+  "scripts": {
+    "dev": "node scripts/translate.js --dry-run && npx @11ty/eleventy --serve",
+    "build": "node scripts/translate.js && npx @11ty/eleventy",
+    "translate:dry": "node scripts/translate.js --dry-run",
+    "cms:proxy": "BIND_HOST=0.0.0.0 PORT=8081 npx decap-server"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "fast-glob": "^3.3.2",
+    "gray-matter": "^4.0.3",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "decap-server": "^3.2.1"
+  }
+}

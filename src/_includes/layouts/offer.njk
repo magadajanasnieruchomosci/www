@@ -1,0 +1,137 @@
+---
+layout: layouts/base.njk
+---
+<article class="offer-hero">
+  <div class="shell offer-grid">
+    <div>
+      <p class="eyebrow">{{ propertyTypeLabel }}{% if country and country != "Polska" and country != "Poland" %} · {{ country | flagEmoji }} {{ country }}{% endif %}</p>
+      <h1>{{ title }}</h1>
+      <p class="offer-price">{{ pageData | formatPrice(locale) }}</p>
+      <ul class="offer-facts">
+        <li>{{ area | formatArea(locale) }}</li>
+        {% if rooms %}<li>{{ rooms }} {% if locale == "pl" %}pok.{% else %}rooms{% endif %}</li>{% endif %}
+        {% if city %}<li>{{ city }}</li>{% endif %}
+        {% if statusLabel %}<li>{{ statusLabel }}</li>{% endif %}
+      </ul>
+      {% if excerpt %}
+        <p class="lead">{{ excerpt }}</p>
+      {% endif %}
+    </div>
+    <div class="offer-gallery-card">
+      <img src="{{ image }}" alt="{{ title }}" width="960" height="720">
+    </div>
+  </div>
+</article>
+
+<section class="offer-body">
+  <div class="shell offer-columns">
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+    <aside class="offer-sidebar">
+      <div class="fact-card">
+        <h2>{% if locale == "pl" %}Szczegóły{% else %}Details{% endif %}</h2>
+        <dl>
+          <div><dt>{{ locale | t("common.country") }}</dt><dd>{{ country }}</dd></div>
+          <div><dt>{{ locale | t("common.city") }}</dt><dd>{{ city }}</dd></div>
+          {% if district %}<div><dt>{% if locale == "pl" %}Lokalizacja{% else %}Location{% endif %}</dt><dd>{{ district }}</dd></div>{% endif %}
+          <div><dt>{{ locale | t("common.propertyType") }}</dt><dd>{{ propertyTypeLabel }}</dd></div>
+          <div><dt>{{ locale | t("common.area") }}</dt><dd>{{ area | formatArea(locale) }}</dd></div>
+          {% if floor %}<div><dt>{% if locale == "pl" %}Piętro{% else %}Floor{% endif %}</dt><dd>{{ floor }}</dd></div>{% endif %}
+          {% if year_built %}<div><dt>{% if locale == "pl" %}Rok budowy{% else %}Year built{% endif %}</dt><dd>{{ year_built }}</dd></div>{% endif %}
+        </dl>
+      </div>
+      <div class="fact-card">
+        <h2>{% if locale == "pl" %}Kontakt{% else %}Contact{% endif %}</h2>
+        <p>{{ locale | t("common.contactPrompt") }}</p>
+        <a class="button button-primary" href="mailto:{{ site.business.email }}">{{ site.business.email }}</a>
+        <a class="button button-secondary" href="tel:{{ site.business.phone | replace(' ', '') }}">{{ site.business.phone }}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if gallery and gallery.length %}
+  <section class="gallery-strip">
+    <div class="shell">
+      <div class="gallery-grid">
+        {% for item in gallery %}
+          <figure class="media-card">
+            <img src="{{ item.image }}" alt="{{ item.alt }}" width="720" height="540">
+            {% if item.caption %}<figcaption>{{ item.caption }}</figcaption>{% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% if videos and videos.length %}
+  <section class="gallery-strip">
+    <div class="shell">
+      <h2>{% if locale == "pl" %}Filmy i spacery wideo{% else %}Videos and walkthroughs{% endif %}</h2>
+      <div class="gallery-grid">
+        {% for video in videos %}
+          <article class="media-card video-card">
+            {% set embeddedVideo = video.url | videoEmbed %}
+            {% if embeddedVideo %}
+              <iframe
+                src="{{ embeddedVideo }}"
+                title="{{ video.title or title }}"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen></iframe>
+            {% elseif video.url | isDirectVideo %}
+              <video controls preload="metadata">
+                <source src="{{ video.url }}">
+              </video>
+            {% else %}
+              <p><a class="button button-secondary" href="{{ video.url }}" target="_blank" rel="noopener noreferrer">{{ video.title or video.url }}</a></p>
+            {% endif %}
+            {% if video.title %}<h3>{{ video.title }}</h3>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+<section class="offer-contact-form">
+  <div class="shell">
+    <div class="contact-form-card">
+      <div>
+        <p class="eyebrow">{% if locale == "pl" %}Zapytanie o ofertę{% else %}Offer enquiry{% endif %}</p>
+        <h2>{% if locale == "pl" %}Napisz w sprawie tej nieruchomości{% else %}Ask about this property{% endif %}</h2>
+        <p>{% if locale == "pl" %}Wiadomość trafi bezpośrednio do biura razem z nazwą oferty i adresem strony.{% else %}The message is sent with the listing name and page URL attached.{% endif %}</p>
+      </div>
+      <form name="zapytanie-oferta" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="{% if locale == 'pl' %}/kontakt/{% else %}/en/contact/{% endif %}">
+        <input type="hidden" name="form-name" value="zapytanie-oferta">
+        <input type="hidden" name="offer_title" value="{{ title }}">
+        <input type="hidden" name="offer_url" value="{{ page.url | absoluteUrl }}">
+        <p hidden>
+          <label>Bot <input name="bot-field"></label>
+        </p>
+        <label>
+          {% if locale == "pl" %}Imię i nazwisko{% else %}Full name{% endif %}
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>
+          E-mail
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>
+          {% if locale == "pl" %}Telefon{% else %}Phone{% endif %}
+          <input type="tel" name="phone" autocomplete="tel">
+        </label>
+        <label>
+          {% if locale == "pl" %}Wiadomość{% else %}Message{% endif %}
+          <textarea name="message" rows="5" required>{% if locale == "pl" %}Dzień dobry, proszę o kontakt w sprawie oferty: {{ title }}.{% else %}Hello, please contact me about this listing: {{ title }}.{% endif %}</textarea>
+        </label>
+        <button class="button button-primary" type="submit">{% if locale == "pl" %}Wyślij zapytanie{% else %}Send enquiry{% endif %}</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% include "partials/schema-agent.njk" %}
+{% include "partials/schema-offer.njk" %}

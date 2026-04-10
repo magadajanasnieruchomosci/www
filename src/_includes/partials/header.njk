@@ -1,0 +1,25 @@
+<header class="site-header">
+  <div class="shell header-bar">
+    <a class="brand" href="{% if locale == 'pl' %}/{% else %}/en/{% endif %}">
+      <img class="brand-logo" src="{{ site.brand.logo.src }}" alt="{{ site.brand.logo.alt }}" width="210" height="60">
+    </a>
+    <nav aria-label="{{ locale | t('common.languageLabel') }}">
+      <ul class="nav-list">
+        {% for item in site.navigation[locale] %}
+          <li><a href="{{ item.url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="language-switcher" aria-label="{{ locale | t('common.languageLabel') }}">
+      {% for supportedLocale in site.locales %}
+        {% if supportedLocale == 'pl' %}
+          {% set fallbackSwitchUrl = '/' %}
+        {% else %}
+          {% set fallbackSwitchUrl = '/' + supportedLocale + '/' %}
+        {% endif %}
+        {% set switchUrl = alternates[supportedLocale] or fallbackSwitchUrl %}
+        <a href="{{ switchUrl }}" {% if supportedLocale == locale %}aria-current="true"{% endif %}>{{ supportedLocale | upper }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</header>

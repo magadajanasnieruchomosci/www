@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <p class="footer-brand">{{ site.business.name }}</p>
+      <p>{{ locale | t("footer.tagline") }}</p>
+    </div>
+    <div>
+      <p><a href="tel:{{ site.business.phone | replace(' ', '') }}">{{ site.business.phone }}</a></p>
+      <p><a href="mailto:{{ site.business.email }}">{{ site.business.email }}</a></p>
+      <p>{{ site.business.address.streetAddress }}, {{ site.business.address.postalCode }} {{ site.business.address.addressLocality }}</p>
+    </div>
+    <div>
+      <p>{{ locale | t("footer.copyright") }}</p>
+      <p>{{ site.currentYear }} © {{ site.business.name }}</p>
+    </div>
+  </div>
+</footer>

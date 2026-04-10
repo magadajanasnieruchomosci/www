@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ locale }}">
+  <head>
+    {% include "partials/seo-meta.njk" %}
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <script defer src="/assets/js/offer-filter.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Przejdź do treści</a>
+    {% include "partials/header.njk" %}
+    <main id="main">
+      {{ content | safe }}
+    </main>
+    {% include "partials/footer.njk" %}
+  </body>
+</html>
+

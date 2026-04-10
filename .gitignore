@@ -1,0 +1,10 @@
+node_modules
+_site
+.translation-cache.json
+.DS_Store
+npm-debug.log*
+PROMPT.md
+.codex
+
+# Local Netlify folder
+.netlify
